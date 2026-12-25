@@ -33,7 +33,7 @@ class DeviceManager:
             if reading:
                 self.stations[device_id].online = True
                 self.stations[device_id].stale = False
-                self.stations[device_id].last_update_time = datetime.now()
+                self.stations[device_id].last_update_time = reading.get("timestamp", datetime.now())
                 self.stations[device_id].telemetry = reading
             else:
                 self.stations[device_id].online = False
