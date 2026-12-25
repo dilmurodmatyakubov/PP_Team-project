@@ -34,8 +34,8 @@ class Payload:
         for field in ['device_id', 'timestamp', 'run_id', 'sequence', 'synthetic']:
             if field not in data:
                 errors.append(f"{field} is required")
-            elif not isinstance(data[field], str):
-                errors.append(f"{field} must be a string")
+            elif not isinstance(data[field], str) or not data[field]:
+                errors.append(f"{field} must be a non-empty string")
 
         for field in ['pm25_ug_m3', 'pm10_ug_m3', 'co2_ppm', 'co_ppm', 'no2_ppb', 'o3_ppb', 'so2_ppb', 'voc_ppb', 'temperature_c', 'humidity_percent', 'pressure_hpa', 'wind_speed_m_s']:
             if field not in data:
