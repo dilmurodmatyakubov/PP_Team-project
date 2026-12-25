@@ -1,6 +1,7 @@
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Any
 from datetime import datetime, timedelta, timezone
 from dataclasses import dataclass, asdict, field
+from copy import deepcopy
 
 from mqtt_service import MQTTService
 import threading
@@ -16,20 +17,21 @@ class StationStatus:
 class DeviceManager:
     def __init__(self, mqtt_service: MQTTService):
         self.mqtt_service = mqtt_service
+        self.lock = threading.RLock()
         self.stations: Dict[str, StationStatus] = {
-            "station01": StationStatus(device_id="station01", online=False, stale=False),
-            "station02": StationStatus(device_id="station02", online=False, stale=False),
-            "station03": StationStatus(device_id="station03", online=False, stale=False),
+            "station01": StationStatus(device_id="station01", online=False, stale=True),
+            "station02": StationStatus(device_id="station02", online=False, stale=True),
+            "station03": StationStatus(device_id="station03", online=False, stale=True),
         }
         self.stop_event = threading.Event()
 
     def get_all_devices_status(self) -> List[StationStatus]:
         with self.lock:
-            return list(self.stations.values())
+            return deepcopy(list(self.stations.values()))
 
     def get_device_status(self, device_id: str) -> Optional[StationStatus]:
         with self.lock:
-            return self.stations.get(device_id)
+            return deepcopy(self.stations.get(device_id))
 
     def update_stations(self):
         with self.lock:
@@ -48,7 +50,7 @@ class DeviceManager:
                     self.stations[device_id].online = False
                     self.stations[device_id].stale = True
                     self.stations[device_id].last_update_time = None
-                    self.stations[device_id].telemetry = None
+                    self.stations[device_id].telemetry = {}
 
         # Mark stale stations
         for station in self.stations.values():
