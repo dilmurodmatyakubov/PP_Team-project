@@ -46,7 +46,7 @@ class MQTTService:
                 logging.info(f"Received valid payload for {payload.device_id}: {payload}")
             else:
                 logging.warning(f"Invalid device_id {payload.device_id} in message {msg.topic}")
-        except (ValidationError, ValueError) as e:
+        except Exception as e:
             logging.error(f"Invalid payload in message {msg.topic}: {e}")
             self.validation_errors.append(str(e))
 
