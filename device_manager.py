@@ -1,10 +1,11 @@
 from typing import Dict, List, Optional, Any
 from datetime import datetime, timedelta, timezone
-from dataclasses import dataclass, asdict, field
+from dataclasses import dataclass, asdict
 from copy import deepcopy
 
 from mqtt_service import MQTTService
 import threading
+import time
 
 @dataclass
 class StationStatus:
@@ -70,8 +71,6 @@ class DeviceManager:
     def run(self):
         while not self.stop_event.is_set():
             self.update_stations()
-            # Sleep for a short period to avoid high CPU usage
-            import time
             time.sleep(1)
 
     def stop(self):
