@@ -29,11 +29,13 @@ class DeviceManager:
 
     def update_stations(self):
         latest_readings = self.mqtt_service.get_latest_readings()
+        last_received_times = self.mqtt_service.get_last_received_times()
+
         for device_id, reading in latest_readings.items():
             if reading:
                 self.stations[device_id].online = True
                 self.stations[device_id].stale = False
-                self.stations[device_id].last_update_time = reading.get("timestamp", datetime.now())
+                self.stations[device_id].last_update_time = last_received_times.get(device_id, datetime.now())
                 self.stations[device_id].telemetry = reading
             else:
                 self.stations[device_id].online = False

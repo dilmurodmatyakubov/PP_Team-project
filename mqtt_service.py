@@ -1,4 +1,3 @@
-
 import json
 import logging
 import threading
@@ -30,7 +29,9 @@ class MQTTService:
         self.latest_readings = {
             device_id: None for device_id in DEVICE_IDS
         }
-
+        self.last_received_at = {
+            device_id: None for device_id in DEVICE_IDS
+        }
         self.connection_status = False
         self.last_message_time = None
         self.validation_errors = []
@@ -81,6 +82,9 @@ class MQTTService:
     ):
         with self.lock:
             self.connection_status = False
+            self.last_received_at = {
+                device_id: None for device_id in DEVICE_IDS
+            }
 
         logger.warning("MQTT disconnected: %s", reason_code)
 
@@ -103,6 +107,7 @@ class MQTTService:
 
             with self.lock:
                 self.latest_readings[payload.device_id] = payload.to_dict()
+                self.last_received_at[payload.device_id] = datetime.now(timezone.utc)
                 self.last_message_time = datetime.now(timezone.utc)
 
             logger.info("Received data from %s", payload.device_id)
@@ -129,4 +134,15 @@ class MQTTService:
                     if self.last_message_time else None
                 ),
                 "validation_errors": list(self.validation_errors),
+                "last_received_at": {
+                    device_id: (
+                        last_received_at.isoformat()
+                        if last_received_at else None
+                    )
+                    for device_id, last_received_at in self.last_received_at.items()
+                },
             }
+
+    def get_last_received_times(self):
+        with self.lock:
+            return self.last_received_at.copy()
