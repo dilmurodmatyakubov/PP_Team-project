@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional, Any
 from datetime import datetime, timedelta, timezone
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, field
 from copy import deepcopy
 
 from mqtt_service import MQTTService
