@@ -35,28 +35,37 @@ class DeviceManager:
 
     def update_stations(self):
         with self.lock:
-            latest_readings = self.mqtt_service.get_latest_readings()
-            last_received_times = self.mqtt_service.get_last_received_times()
-            status = self.mqtt_service.get_status()
+            readings = self.mqtt_service.get_latest_readings()
+            receipt_times = self.mqtt_service.get_last_received_times()
+            connected = self.mqtt_service.get_status()["connected"]
+            current_time = datetime.now(timezone.utc)
 
-        for device_id, reading in latest_readings.items():
-            if device_id in self.stations:
-                if reading:
-                    self.stations[device_id].online = True
-                    self.stations[device_id].stale = False
-                    self.stations[device_id].last_update_time = last_received_times.get(device_id, datetime.now(timezone.utc))
-                    self.stations[device_id].telemetry = reading
-                else:
-                    self.stations[device_id].online = False
-                    self.stations[device_id].stale = True
-                    self.stations[device_id].last_update_time = None
-                    self.stations[device_id].telemetry = {}
+        for device_id, station in self.stations.items():
+            if device_id not in readings:
+                station.online = False
+                station.stale = True
+                station.last_update_time = None
+                station.telemetry = {}
+                continue
 
-        # Mark stale stations
-        for station in self.stations.values():
-            if station.online and station.last_update_time:
-                if datetime.now(timezone.utc) - station.last_update_time > timedelta(seconds=10):
-                    station.stale = True
+            reading = readings[device_id]
+            receipt_time = receipt_times.get(device_id)
+
+            if not connected or reading is None or receipt_time is None:
+                station.online = False
+                station.stale = True
+                station.last_update_time = None
+                station.telemetry = {}
+            elif current_time - receipt_time > timedelta(seconds=10):
+                station.online = False
+                station.stale = True
+                station.last_update_time = None
+                station.telemetry = {}
+            else:
+                station.online = True
+                station.stale = False
+                station.last_update_time = receipt_time
+                station.telemetry = reading
 
     def run(self):
         while not self.stop_event.is_set():
