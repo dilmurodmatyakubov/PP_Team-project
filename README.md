@@ -383,3 +383,5 @@ Pollution thresholds are configurable demonstration values for this classroom pr
 **Data source:** Teacher-provided synthetic MQTT telemetry
 
 
+
+- Quvonchbek (Quvonch-Person): project contributor
