@@ -269,8 +269,35 @@ Do not commit `.env` or real credentials to GitHub.
 | `/api/analytics` | Air-quality analytics |
 
 
+\## 9. Analytics and Device Management
 
-\## 9. Automated Tests
+Air Quality Analytics
+
+The analytics module processes historical air-quality measurements collected from all three monitoring stations.
+
+Main responsibilities:
+
+1. Calculate average, maximum and minimum pollutant concentrations.
+2. Retrieve historical readings for selected monitoring stations.
+3. Analyze PM2.5, PM10, CO2, CO, NO2, O3, SO2 and VOC values.
+4. Generate historical charts for PM2.5 and PM10.
+5.Support comparison of air-quality measurements between stations.
+
+Device Management
+
+The device management module monitors the availability and activity of the three simulated monitoring stations.
+
+Main responsibilities:
+
+1.Track the connection status of each station.
+2. Monitor the time of the last received telemetry message.
+3. Identify online and stale devices.
+4.Detect stations that stop sending new measurements.
+5. Maintain individual station status information.
+
+These modules help provide reliable monitoring, historical analysis and a clear overview of station activity.
+
+\## 10. Automated Tests
 
 
 
@@ -294,7 +321,7 @@ Tests use simulated data and do not require a live MQTT broker or physical senso
 
 
 
-\## 10. Project Structure
+\## 11. Project Structure
 
 
 
@@ -338,15 +365,14 @@ PP\_Team-project/
 
 
 
-\## 11. Classroom Thresholds
-
+\## 12. Classroom Thresholds
 
 
 Pollution thresholds are configurable demonstration values for this classroom project. They are not official health or regulatory standards.
 
 
 
-\## 12. Group Information
+\## 13. Group Information
 
 
 
