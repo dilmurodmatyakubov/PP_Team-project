@@ -1,4 +1,3 @@
-```groovy
 pipeline {
     agent any
 
@@ -40,17 +39,13 @@ pipeline {
 
         stage('Python Syntax Check') {
             steps {
-                sh '''
-                    python3 -m compileall -q .
-                '''
+                sh 'python3 -m compileall -q .'
             }
         }
 
         stage('Run Offline Tests') {
             steps {
-                sh '''
-                    python3 -m pytest -q
-                '''
+                sh 'python3 -m pytest -q'
             }
         }
 
@@ -74,9 +69,7 @@ pipeline {
                         variable: 'MYSQL_APP_PASSWORD'
                     )
                 ]) {
-                    sh '''
-                        docker compose -p pp_team-project up -d --build
-                    '''
+                    sh 'docker compose -p pp_team-project up -d --build'
                 }
             }
         }
@@ -114,4 +107,3 @@ pipeline {
         }
     }
 }
-```
