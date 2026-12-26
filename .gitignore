@@ -1,0 +1,34 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Aider files
+.aider*
+
+# RAG generated files
+knowledge.json
+rag_context.md
+
+# Git
+.git/
+
+# Temporary chart images
+chart_*.png
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

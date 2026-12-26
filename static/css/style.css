@@ -1,0 +1,241 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.header {
+    background: #12304a;
+    color: white;
+    padding: 24px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header h1 {
+    margin: 0 0 8px;
+}
+
+.header p {
+    margin: 0;
+    color: #cbd5e1;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.online {
+    background: #22c55e;
+}
+
+.offline {
+    background: #ef4444;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+.stations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.station-card,
+.chart-placeholder {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.station-card h3 {
+    margin-top: 0;
+    color: #12304a;
+}
+
+.station-status {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.telemetry {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.metric {
+    background: #f1f5f9;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.metric-label {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.metric-value {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.events {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 20px;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+}
+
+.chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.chart-controls select,
+.chart-controls button {
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.chart-controls button {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.chart-controls button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#history-summary {
+    margin: 20px 0;
+    padding: 16px;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+#history-summary p {
+    margin: 8px 0;
+}
+
+.chart-placeholder img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100px;
+    object-fit: contain;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .chart-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Air quality events */
+
+#events-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.event-card {
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.event-card h3 {
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+.event-card p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+.event-severity {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.event-severity.warning {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.event-severity.high {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.event-time {
+    color: #6b7280;
+    font-size: 12px !important;
+}

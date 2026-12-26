@@ -1,0 +1,11 @@
+
+.venv
+__pycache__
+.pytest_cache
+.git
+.aider*
+*.pyc
+.env
+.env.*
+knowledge.json
+rag_context.md

@@ -1,0 +1,14 @@
+﻿services:
+  app:
+    build: .
+    container_name: group09-air-quality
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      MYSQL_HOST: host.docker.internal
+      MYSQL_USER: group09_app
+      MYSQL_PASSWORD: ${MYSQL_APP_PASSWORD}
+      MYSQL_DATABASE: urban_air_quality
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
