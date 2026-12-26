@@ -1,4 +1,5 @@
 ﻿# Group 09 - Urban Air Quality Monitoring
+
 # MQTT Data Dictionary (observed schema)
 
 ## MQTT Connection
@@ -13,52 +14,52 @@ Publishing interval: approximately 1 second
 
 ## Devices
 
-- group09/airquality/station01
-- group09/airquality/station02
-- group09/airquality/station03
+* group09/airquality/station01
+* group09/airquality/station02
+* group09/airquality/station03
 
 ## Common Metadata
 
-| Field | Type | Description |
-|---|---|---|
-| device_id | string | Device identifier |
-| timestamp | string | ISO-8601 timestamp |
-| run_id | string | Generator run identifier |
-| sequence | integer | Message sequence number |
-| synthetic | boolean | Synthetic-data indicator |
+|Field|Type|Description|
+|-|-|-|
+|device\_id|string|Device identifier|
+|timestamp|string|ISO-8601 timestamp|
+|run\_id|string|Generator run identifier|
+|sequence|integer|Message sequence number|
+|synthetic|boolean|Synthetic-data indicator|
 
 ## Telemetry Fields
 
-| Field | JSON type | Unit |
-|---|---|---|
-| pm25_ug_m3 | number | ug/m3 |
-| pm10_ug_m3 | number | ug/m3 |
-| co2_ppm | number | ppm |
-| co_ppm | number | ppm |
-| no2_ppb | number | ppb |
-| o3_ppb | number | ppb |
-| so2_ppb | number | ppb |
-| voc_ppb | number | ppb |
-| temperature_c | number | Celsius |
-| humidity_percent | number | percent |
-| pressure_hpa | number | hPa |
-| wind_speed_m_s | number | m/s |
+|Field|JSON type|Unit|
+|-|-|-|
+|pm25\_ug\_m3|number|ug/m3|
+|pm10\_ug\_m3|number|ug/m3|
+|co2\_ppm|number|ppm|
+|co\_ppm|number|ppm|
+|no2\_ppb|number|ppb|
+|o3\_ppb|number|ppb|
+|so2\_ppb|number|ppb|
+|voc\_ppb|number|ppb|
+|temperature\_c|number|Celsius|
+|humidity\_percent|number|percent|
+|pressure\_hpa|number|hPa|
+|wind\_speed\_m\_s|number|m/s|
 
 Observed numeric values are represented as floating-point
 numbers in the received JSON messages.
 
 ## Initial Validation Requirements
 
-- Payload must be valid JSON.
-- Payload must be a JSON object.
-- All 17 required fields must be present.
-- device_id must match the station in the MQTT topic.
-- timestamp must be a valid ISO-8601 timestamp.
-- run_id must be a non-empty string.
-- sequence must be an integer.
-- synthetic must be a boolean.
-- Telemetry values must be numeric and finite.
-- Unsupported topics must be rejected safely.
+* Payload must be valid JSON.
+* Payload must be a JSON object.
+* All 17 required fields must be present.
+* device\_id must match the station in the MQTT topic.
+* timestamp must be a valid ISO-8601 timestamp.
+* run\_id must be a non-empty string.
+* sequence must be an integer.
+* synthetic must be a boolean.
+* Telemetry values must be numeric and finite.
+* Unsupported topics must be rejected safely.
 
 Pollutant alert thresholds remain configurable and must be
 documented separately. Do not infer regulatory thresholds
@@ -67,3 +68,4 @@ from the observed messages.
 Note: This is an observed schema from live MQTT messages.
 Reconcile it with the official teacher data dictionary
 if that document becomes available.
+
