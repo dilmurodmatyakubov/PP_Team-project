@@ -1,4 +1,4 @@
-
+```groovy
 pipeline {
     agent any
 
@@ -11,7 +11,7 @@ pipeline {
         booleanParam(
             name: 'DEPLOY',
             defaultValue: false,
-            description: 'Deploy the application after successful tests and Docker build'
+            description: 'Deploy after successful tests and Docker build'
         )
     }
 
@@ -75,7 +75,7 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        docker compose up -d --build
+                        docker compose -p pp_team-project up -d --build
                     '''
                 }
             }
@@ -88,7 +88,7 @@ pipeline {
             steps {
                 sh '''
                     for i in $(seq 1 30); do
-                        if curl --fail --silent http://localhost:5000/health; then
+                        if curl --fail --silent http://host.docker.internal:5000/health; then
                             echo "Application health check passed"
                             exit 0
                         fi
@@ -114,3 +114,4 @@ pipeline {
         }
     }
 }
+```
